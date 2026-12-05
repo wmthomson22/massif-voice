@@ -25,6 +25,8 @@ The measurement script needs Python 3.10 or later. It has no third-party depende
 | `references/ai-traits-and-detection.md` | What the literature review and the Pangram 4 report found, and the implications |
 | `references/exemplars.md` | Verbatim passages grouped by the job they do |
 | `scripts/style_check.py` | Compares a draft to the corpus profile and flags what is outside Will's band |
+| `scripts/claim_check.py` | Humanized mode: compares the rewrite with the voice draft and flags figures, units, markets, directions and hedges that changed |
+| `references/claim-audit.md` | Humanized mode: the brief for the independent claim audit |
 | `evals/` | Test cases in `claude plugin eval` layout |
 | `CHANGELOG.md` | Version history and the review decisions behind each change |
 

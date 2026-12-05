@@ -2,18 +2,20 @@
 name: massif-voice
 description: "Massif Capital's house voice, which is Will Thomson's writing voice. Rewrites, adapts, or drafts prose so it reads as Will's own: tone, sentence rhythm, grammar habits, vocabulary, stance, and how he argues. Built from 42 of his published letters and papers (2016 to 2026) and designed against the research on AI-prose traits and on the Pangram 4 detector. Use whenever Will asks to put something 'in my voice', 'make this sound like me', 'rewrite this as if I wrote it', 'humanize', 'de-AI', 'adapt this draft', 'Massif voice', 'house style', 'our voice', to turn notes into prose, to convert an AI or third-party draft into something he can send, or whenever substantive prose goes out under Will's or Massif's name (investor letters, memos, research notes, position write-ups, essays, investor emails, LinkedIn posts). Also use it when he asks whether text reads as AI-written or will pass a detector. Default to it for any rewrite or drafting request from Will. Not for code, tables, disclaimers, or raw data."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Will Thomson, Massif Capital"
   changelog: "CHANGELOG.md"
 ---
 
 # Massif Voice
 
-Version 1.3.0 (2026-12-05). Version history is in `CHANGELOG.md`; bump the version there and in the frontmatter together when the skill changes. This skill replaces the earlier `massif-voice` skill (2026-08 to 2026-10), which was rule-based and drew its anti-AI list from the blader/humanizer repository; see the Coordination section for what was carried over and what was dropped.
+Version 1.4.0 (2026-12-05). Version history is in `CHANGELOG.md`; bump the version there and in the frontmatter together when the skill changes. This skill replaces the earlier `massif-voice` skill (2026-08 to 2026-10), which was rule-based and drew its anti-AI list from the blader/humanizer repository; see the Coordination section for what was carried over and what was dropped.
 
-This skill turns a piece of text into something Will Thomson would plausibly have written himself. The input can be an AI draft, a colleague's draft, a published article to be reacted to, Will's own rough notes, or Will's own finished draft that needs tightening. The output is prose in his voice, and nothing else: no preamble, no "here is the rewrite", no closing offer.
+This skill turns a piece of text into something Will Thomson would plausibly have written himself. The input can be an AI draft, a colleague's draft, a published article to be reacted to, Will's own rough notes, or Will's own finished draft that needs tightening. The output is prose in his voice (in humanized mode, followed by a short, visibly separate score block; see "Humanized mode"), and nothing else: no preamble, no "here is the rewrite", no closing offer.
 
-Two things make this harder than a style imitation. First, the research on AI prose (summarised in `references/ai-traits-and-detection.md`) shows that models fail at voice imitation not on vocabulary but on *distribution*: they keep their own sentence shapes, their own density, their own evenness, even when handed 500 words of the target author. Second, Pangram 4 is a trained classifier that learns "how was this written" rather than "what words are in it", and it is trained specifically against humanizer tools, synonym swaps, typo injection, and style-imitation prompts. Word-list scrubbing is necessary but nowhere near sufficient, and the cheap tricks make things worse. The only approach that works is to actually write the way Will writes, at the level of sentence shape, paragraph shape, stance, and argument, and to keep as much of his own wording as the input allows.
+**Two modes.** By default the skill runs in **standard mode**: draft in his voice, check it, return the prose (working method steps 1 to 6). No Phrasly, no Pangram. Only when Will asks for a **humanized Massif voice** ("humanized Massif voice", "humanize it", "run it through Phrasly") does it run **humanized mode**: the standard draft, then the Phrasly Business humanizer, then a Massif edit of the humanized text (medium by default), then one Pangram 4.1 check that maps where Will's own rewrite will do the most good (steps H1 to H7). Requests to "make this sound like me", "de-AI" it or put it "in my voice" are standard mode. If it is unclear which he wants, use standard mode and offer the humanized pass in one line after the prose. In humanized mode the goal is not a clean Pangram pass from Claude alone. It is a draft close to his voice with a good score, which his own reread and rewrite then takes higher, because Pangram credits the words he actually writes.
+
+Two things make this harder than a style imitation. First, the research on AI prose (summarised in `references/ai-traits-and-detection.md`) shows that models fail at voice imitation not on vocabulary but on *distribution*: they keep their own sentence shapes, their own density, their own evenness, even when handed 500 words of the target author. Second, Pangram 4 is a trained classifier that learns "how was this written" rather than "what words are in it", and it is trained specifically against humanizer tools, synonym swaps, typo injection, and style-imitation prompts. Word-list scrubbing is necessary but nowhere near sufficient, and the cheap tricks (typos, homoglyphs, synonym swaps) make things worse. Will is testing the Phrasly Business humanizer against Pangram, which is why the pipeline uses it on request; it does not replace voice. The draft still has to be written the way Will writes, at the level of sentence shape, paragraph shape, stance, and argument, keeping as much of his own wording as the input allows, because the humanizer keeps the argument, order and numbers it is given and the Massif edit can only repair so much.
 
 ## Before drafting
 
@@ -94,7 +96,8 @@ Read the reference file for the mechanics. The operational summary:
 
 - **Lexical retention is the strongest lever.** Pangram labels a clause Human when it lexically matches human source text, AI-Assisted when the idea survives but the words were rewritten, AI-Generated when neither matches. It is invariant to deletions and reordering. So any clause Will actually wrote that survives into the output verbatim is credited to him, and cutting or reordering his material costs nothing. When the input contains his words, your job is editorial, not authorial.
 - **Fresh generation from a thin brief is the weakest position**, and no style rule changes that reliably. Pangram's own style-imitation benchmark shows models imitating named authors are still caught about 97% of the time at the document level. Say so when it is relevant rather than implying the output is safe.
-- **Humanizer tricks hurt.** Injected typos, casing games, homoglyphs, synonym swaps, round-trip translation and the "humanizer" prompt repositories are explicitly in Pangram's adversarial training set, and they trigger a separate humanizer classifier. Never do any of them. His real typos are his; do not add new ones to anything.
+- **Phrasly on request; hand-made humanizer tricks, never.** In humanized mode the text goes through the Phrasly Business humanizer (step H1). Will is testing it against Pangram; the commercial humanizers in the Pangram report were caught almost every time, so treat the Pangram map in H6 as the evidence, not the vendor's claims. What stays banned is doing the tricks by hand: injected typos, casing games, homoglyphs, synonym swaps, round-trip translation and the "humanizer" prompt repositories. Those are in Pangram's adversarial training set and trigger its humanizer classifier. His real typos are his; do not add new ones to anything.
+- **In humanized mode, every sentence Claude rewrites after Phrasly is new AI text.** Pangram scores the final text, not its history, so the Massif edit spends its rewording where voice matters most and leaves the rest of the humanized text alone. That is what the tiers below control.
 - **Short texts are out of scope for the detector** (under 50 words) and weak under 100, which matters for LinkedIn posts and short emails but not for letters.
 - **Context matters to the classifier.** A section scored alone can score differently from the same section inside the full letter. A letter that is mostly his words with one adapted section will score better than the section does in isolation.
 
@@ -110,8 +113,54 @@ Read the reference file for the mechanics. The operational summary:
    ```
 
    The skill folder is wherever this SKILL.md lives: `~/.claude/skills/massif-voice` for a direct install (on Will's machine, `C:/Users/WilliamThomson/.claude/skills/massif-voice`), or `${CLAUDE_PLUGIN_ROOT}/skills/massif-voice` inside the massif-house-style plugin. Add `--register personal` for emails and posts; it relaxes the letter-register rhythm bands and keeps the hard checks. (`python` works too if `uv` is unavailable; the script has no dependencies.) It reports sentence-length distribution, paragraph distribution, punctuation rates, hedge density, dash count, retired-phrase hits, AI-vocabulary hits, participial-clause rate and a few structural tells, each against the corpus target with a flag when the draft is outside the band. The numbers are a diagnostic, not a target to game: if the variance is low, go back and rewrite sentences, do not splice random short fragments in.
-5. Read the result once as Will reading it in the morning. Cut anything he would not say. Run the manufactured-cleverness test on every sentence that feels pointed: delete it, see what is lost. Check the verdict is a verdict with content in it. Check for dashes one last time.
-6. Return the prose only. If the brief was thin and you made assumptions, add a single line after the prose, visibly separate, listing them.
+5. Read the draft once as Will reading it in the morning. Cut anything he would not say. Run the manufactured-cleverness test on every sentence that feels pointed: delete it, see what is lost. Check the verdict is a verdict with content in it. Check for dashes one last time.
+6. **Standard mode ends here.** Return the prose only. If the brief was thin and you made assumptions, add a single line after the prose, visibly separate, listing them. Do not call Phrasly or Pangram.
+
+## Humanized mode
+
+Only when Will asks for it (see "Two modes" above). Run steps 1 to 5, keep a copy of the step 5 draft (H2 to H4 check against it), then continue:
+
+H1. **Humanize with Phrasly.** Send the prose through the Phrasly Business MCP `humanize_text`, with `content_type` set to what the piece is ("investment letter", "research paper", "investor email", "LinkedIn post"). Rules:
+   - Send prose only. Headings, tables, block quotes and quoted passages, footnote markers, disclaimers and the AI Use Disclosure stay out and go back in unchanged.
+   - Hold out any paragraph that is mostly Will's own wording; it already scores as his. Where only a clause or two of his survives inside a paragraph, send the paragraph and restore those clauses verbatim in step H3.
+   - Each call takes 20 to 5,000 words. Split longer pieces at paragraph boundaries, keeping each section in one call where possible, and reassemble in order. Calls are billed per word to the Phrasly Business account.
+   - Quotations from other writers never go through the humanizer, not even inside a paragraph: replace each with a placeholder such as `[Q1]` before sending and put the exact quotation back after. (On the Hume paper, 2026-12-05, the previous humanizer rewrote every quotation and invented one.)
+   - If Phrasly refuses the call (subscription, payment, credits, overage limit, rate limit), relay its message as it is, carry on with the step 5 draft, and say in the score block that the humanizer did not run. Do not retry in a loop and do not substitute another humanizer.
+   - The Phrasly tool asks that its output not be edited or reviewed unprompted. In this skill the checks and the Massif edit in H2 to H5 are Will's standing instruction for humanized mode, so run them.
+H2. **Screen the humanized text.** Save the step 5 draft and the reassembled Phrasly output as Markdown (one paragraph per block, headings as `#` lines) and run:
+
+   ```
+   uv run <skill folder>/scripts/claim_check.py <draft.md> <humanized.md>
+   ```
+
+   It ties each figure to its unit and its market and flags figures missing, added or changed in unit (points to %), figures moved to a different market, comparisons whose direction flipped, and hedges lost or added. Phrasly gives no preservation report, so this script is the first screen. It does not read meaning: on the first real run with the previous humanizer (Rephrasy superstealth, 2026-12-05, the mining bear market paper) the humanizer also inverted claims ("only 6 observations" for "closer to one observation than to six"), invented a rank and a date range, and misstated rankings while keeping most digits. Carry every flag into H3. Run a badly damaged chunk once more rather than patching it sentence by sentence.
+H3. **Massif edit of the humanized text**, at the tier Will asked for, **medium if he named none** (see "Edit tiers" below). Edit inside Phrasly's sentences; do not regenerate them. Fix every H2 flag here, using the step 5 draft's facts.
+H4. **Claim audit of the edited text.** Both the humanizer and the Massif edit can change meaning (on the mining paper the edit itself firmed up two hedged claims and softened a third). Two layers, both against the step 5 draft:
+   - Run `claim_check.py` again, draft against the edited text.
+   - Run the independent audit in `references/claim-audit.md`: a fresh subagent that receives only the brief and the two texts, never your own view of what changed. It splits the draft into atomic claims and labels each one matched, changed or missing in the final, plus anything added, with a severity (material or drift). Without a subagent (the Claude app), run the brief yourself as a separate pass, listing the draft's claims before you reread the final.
+   Fix every material item and every drift item that is not a deliberate edit keeping the meaning, then run `claim_check.py` once more. Tables, captions and anything outside the prose are not covered; say so in the score block when the piece has them.
+H5. Run `style_check.py` again on the edited text. Treat it as a diagnostic: fix hard failures (dashes, retired phrases, AI vocabulary), and do not chase every band at the cost of rewriting the humanized middle.
+H6. **Pangram map.** Run the Pangram MCP `check_for_ai` once on the whole final text (headings and prose, not tables or disclaimers) with `model="pangram-4.1"` and `include_segments=true`. If it returns a task_id, poll with the task_id; never resubmit the text. This is a map, not a gate: do not loop edits to chase the score. Skip it for texts under 50 words, where Pangram is out of scope, and say so. If Pangram is unavailable, say no score was run; do not substitute another detector.
+H7. Return the prose, then a visibly separate score block: the Pangram 4.1 result (score and label); the 3 to 5 passages that scored most AI-like, quoted by their opening words so Will knows where his rewrite will move the score most; the claim audit result (`N claims: M matched, C changed, X missing; A added` after fixes, plus any item deliberately left and anything the audit did not cover); which tier was used; and the Phrasly words billed and balance left, from the billing block or `get_account_status`. If the brief was thin and you made assumptions, add one line listing them. Nothing else.
+
+## Edit tiers
+
+Humanized mode only. The tier sets how much Claude rewrites in step H3. Will picks it in the request ("light pass", "medium", "full voice"); **the default is medium**. Phrasly runs at every tier.
+
+| Tier | Use when | What Claude changes in the humanized text |
+|---|---|---|
+| Light | Will will send it nearly as-is | Mechanical fixes only (list below) |
+| **Medium (default)** | Will will reread and rewrite it | Mechanical fixes everywhere, plus rewording of the argument-bearing sentences and paragraph structure |
+| Full | Voice matters more than score | Rewrite freely against the rules above, using the humanized text and the step 5 draft as sources; expect the score to fall back toward the unhumanized draft's |
+
+**Mechanical fixes (all tiers):** remove every dash and exclamation mark; expand contractions outside asides and quotes; "roughly" for "approximately" and "around"; numbers as digits with $ and %; restore house terms Phrasly paraphrased (capital cycle, margin of safety, real assets, probability-weighted intrinsic value, and the rest of the lexicon in `references/voice-profile.md`); strike retired phrases, manufactured-cleverness gadgets, strip-list vocabulary and chat leakage; restore Will's verbatim clauses; cut padding.
+
+**Medium adds:**
+
+- Reword, inside the sentence, the sentences that carry the argument: section openings (claim or number first), the concession (plain, early, one per section), verdicts (a final sentence with content in it), and first-person judgments ("we believe", "in our opinion"). That is roughly a third of the sentences.
+- Fix structure at paragraph level: restore sentence-length variance by splitting or joining sentences, merge or split paragraphs to his uneven shape, move the verdict to the end of its section, give a verdict its own one-sentence paragraph where he would.
+- Leave the evidence and connecting sentences as Phrasly wrote them, apart from the mechanical fixes. They are most of the word count and most of the score.
+- Do not add sentences, except to restore a verdict that went missing.
 
 ## Coordination with other skills
 
