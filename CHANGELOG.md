@@ -2,6 +2,14 @@
 
 All notable changes to the massif-voice skill. Versions follow semantic versioning: patch for wording and calibration fixes, minor for new rules or reference material, major for a change in how the skill is meant to be used. The version lives in two places that must agree: `metadata.version` in `SKILL.md` frontmatter and the top entry here.
 
+## 1.1.0 (2026-12-05)
+
+- Every output now runs through a fixed pipeline: voice draft, Rephrasy `superstealth` (`humanize_text`, always on), a figures check against the preservation report, a Massif edit of the humanized text, a second style check, then one Pangram 4.1 check (`check_for_ai`, `model="pangram-4.1"`, segments on) used as a map of where Will's own rewrite will move the score most, not as a gate.
+- New "Edit tiers" section: light (mechanical fixes only), medium (default: mechanical fixes plus rewording of openings, concessions, verdicts and first-person judgments, and paragraph structure; evidence sentences left as humanized), full (free rewrite).
+- Output is now the prose plus a short score block (Pangram result, the 3 to 5 most AI-like passages, tier used, Rephrasy credits left).
+- Detection guidance changed: the blanket ban on humanizers is lifted for superstealth on Will's testing against Pangram; hand-made tricks (typos, homoglyphs, synonym swaps, round-trip translation) stay banned. `references/ai-traits-and-detection.md` notes the exception.
+- Decision (Will, 2026-12-05): the goal is a good score that his own editing takes higher, not a clean Pangram pass from Claude alone.
+
 ## 1.0.2 (2026-11-01)
 
 - The style-check invocation in SKILL.md no longer hardcodes a machine path. It names the skill folder generically and gives the plugin location (`${CLAUDE_PLUGIN_ROOT}/skills/massif-voice`) so the same file works as a direct install, as a Claude app upload, and inside the massif-house-style plugin.
