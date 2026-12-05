@@ -2,6 +2,15 @@
 
 All notable changes to the massif-voice skill. Versions follow semantic versioning: patch for wording and calibration fixes, minor for new rules or reference material, major for a change in how the skill is meant to be used. The version lives in two places that must agree: `metadata.version` in `SKILL.md` frontmatter and the top entry here.
 
+## 1.2.0 (2026-12-05)
+
+- Rephrasy is now opt-in. Standard mode (the default) is the voice draft, the style check and the prose, with no Rephrasy and no Pangram call. Humanized mode (steps H1 to H6: superstealth, figures and claims check, tiered Massif edit, second style check, Pangram 4.1 map, score block) runs only when Will asks for a humanized Massif voice ("humanize it", "run it through Rephrasy", "superstealth"). "Make this sound like me", "de-AI" and "in my voice" stay standard; if unclear, standard plus a one-line offer.
+- Fact and claim checking in humanized mode, after the first real run (mining bear market paper, 2026-12-05) found superstealth inverting claims, changing units and inventing a rank and a date range while its preservation report showed few problems, and found the Massif edit itself firming up two hedged claims and softening a third:
+  - New `scripts/claim_check.py`: ties each figure to its unit and market and flags figures missing, added or changed in unit, figures moved to another market, flipped comparisons, and hedges lost or added. Tested on the mining run: it caught the invented rank, every points-to-% change, the dropped 7.7 and 1998, the invented "22 years", and two of the three drifts; it does not read meaning.
+  - New `references/claim-audit.md`: the brief for an independent claim audit by a fresh subagent that sees only the two texts, splitting the draft into atomic claims and labelling each matched, changed or missing, with a severity.
+  - Humanized mode is now H1 to H7: H2 screens the superstealth output with claim_check, H3 fixes the flags in the Massif edit, H4 runs claim_check and the independent audit on the edited text and fixes what they find, and the score block reports the audit counts.
+- Decision (Will, 2026-12-05): use Rephrasy only on request.
+
 ## 1.1.0 (2026-12-05)
 
 - Every output now runs through a fixed pipeline: voice draft, Rephrasy `superstealth` (`humanize_text`, always on), a figures check against the preservation report, a Massif edit of the humanized text, a second style check, then one Pangram 4.1 check (`check_for_ai`, `model="pangram-4.1"`, segments on) used as a map of where Will's own rewrite will move the score most, not as a gate.
