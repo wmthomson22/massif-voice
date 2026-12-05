@@ -2,6 +2,11 @@
 
 All notable changes to the massif-voice skill. Versions follow semantic versioning: patch for wording and calibration fixes, minor for new rules or reference material, major for a change in how the skill is meant to be used. The version lives in two places that must agree: `metadata.version` in `SKILL.md` frontmatter and the top entry here.
 
+## 1.3.0 (2026-12-05)
+
+- Rephrasy removed. The skill is restored to its 1.0.2 content: voice draft, style check, prose. Humanized mode, the edit tiers, the superstealth exception in the detection guidance, `scripts/claim_check.py` and `references/claim-audit.md` are gone. The 1.1.0 and 1.2.0 entries below are kept as history.
+- Decision (Will, 2026-12-05): reverse every change made since Rephrasy was introduced. On the Hume paper (2026-12-05) superstealth rewrote all of Hume's quotations, invented one, and inverted several claims; the result after a medium edit and claim-audit fixes still scored 97% AI on Pangram 4.1.
+
 ## 1.2.0 (2026-12-05)
 
 - Rephrasy is now opt-in. Standard mode (the default) is the voice draft, the style check and the prose, with no Rephrasy and no Pangram call. Humanized mode (steps H1 to H6: superstealth, figures and claims check, tiered Massif edit, second style check, Pangram 4.1 map, score block) runs only when Will asks for a humanized Massif voice ("humanize it", "run it through Rephrasy", "superstealth"). "Make this sound like me", "de-AI" and "in my voice" stay standard; if unclear, standard plus a one-line offer.
