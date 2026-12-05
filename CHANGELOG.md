@@ -2,6 +2,11 @@
 
 All notable changes to the massif-voice skill. Versions follow semantic versioning: patch for wording and calibration fixes, minor for new rules or reference material, major for a change in how the skill is meant to be used. The version lives in two places that must agree: `metadata.version` in `SKILL.md` frontmatter and the top entry here.
 
+## 1.5.0 (2026-12-05)
+
+- Phrasly removed. The skill is restored to its 1.0.2 content, as in 1.3.0: voice draft, style check, prose. Humanized mode, the edit tiers, the Phrasly step, `scripts/claim_check.py` and `references/claim-audit.md` are gone. The 1.1.0 to 1.4.0 entries below are kept as history.
+- Decision (Will, 2026-12-05): reverse every humanizer change and go back to the pre-humanization skill. On the Hume paper (2026-12-05) both Phrasly passes rewrote most sentences, invented a Hume quotation, dropped quotation placeholders and inverted several claims; after the medium edit restored the facts, the text scored 87% AI on Pangram 4.1.
+
 ## 1.4.0 (2026-12-05)
 
 - Humanized mode is back, wired to the Phrasly Business MCP in place of Rephrasy, in the 1.2.0 shape: opt-in only, standard mode unchanged. H1 sends the prose to Phrasly `humanize_text` (20 to 5,000 words per call, billed per word, `content_type` set to the kind of piece); H2 to H7 are as in 1.2.0 (claim_check screen, tiered Massif edit, claim_check plus independent claim audit, second style check, Pangram 4.1 map, score block). `scripts/claim_check.py` and `references/claim-audit.md` restored.
