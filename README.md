@@ -30,7 +30,7 @@ The measurement script needs Python 3.10 or later. It has no third-party depende
 
 ## How the copies relate
 
-The Claude app is the distribution channel. The `.skill` package built from this repo is uploaded there and the app syncs it to each machine's `~/.claude/skills/synced/` folder, where Claude Code loads it. This repo is the development clone and should not itself sit inside `~/.claude/skills` on a machine that also receives the synced copy, or the skill will load twice. The `massif-house-style` plugin in `wmthomson22/massif-claude-plugins` no longer carries a copy of the skill (removed in plugin 0.6.0). Its voice auditor reads whichever copy of this skill is installed on the machine.
+The Claude app is the distribution channel. The `.skill` package built from this repo is uploaded there and the app syncs it to each machine's `~/.claude/skills/synced/` folder, where Claude Code loads it. This repo is the development clone and should not itself sit inside `~/.claude/skills` on a machine that also receives the synced copy, or the skill will load twice.
 
 Release steps: bump `metadata.version` in `SKILL.md`, add the entry to `CHANGELOG.md`, commit, tag `vX.Y.Z`, push with tags, build the `.skill` package (everything except `.git`, `evals/` and `.gitignore`, zipped under a `massif-voice/` root), and upload it in the Claude app.
 
