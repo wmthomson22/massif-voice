@@ -2,6 +2,11 @@
 
 All notable changes to the massif-voice skill. Versions follow semantic versioning: patch for wording and calibration fixes, minor for new rules or reference material, major for a change in how the skill is meant to be used. The version lives in two places that must agree: `metadata.version` in `SKILL.md` frontmatter and the top entry here.
 
+## 1.5.1 (2026-12-09)
+
+- Date format. Dates in prose put the month first and carry an ordinal suffix ("November 20th", "July 11th, 2008"), never day first ("20 November") and never without the suffix. The rule 5 example changed from "11 July 2008" to "July 11th, 2008". File names, frontmatter, tables and data keep ISO dates.
+- Decision (Will, 2026-12-09).
+
 ## 1.5.0 (2026-12-05)
 
 - Phrasly removed. The skill is restored to its 1.0.2 content, as in 1.3.0: voice draft, style check, prose. Humanized mode, the edit tiers, the Phrasly step, `scripts/claim_check.py` and `references/claim-audit.md` are gone. The 1.1.0 to 1.4.0 entries below are kept as history.

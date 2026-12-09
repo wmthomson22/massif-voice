@@ -2,14 +2,14 @@
 name: massif-voice
 description: "Massif Capital's house voice, which is Will Thomson's writing voice. Rewrites, adapts, or drafts prose so it reads as Will's own: tone, sentence rhythm, grammar habits, vocabulary, stance, and how he argues. Built from 42 of his published letters and papers (2016 to 2026) and designed against the research on AI-prose traits and on the Pangram 4 detector. Use whenever Will asks to put something 'in my voice', 'make this sound like me', 'rewrite this as if I wrote it', 'humanize', 'de-AI', 'adapt this draft', 'Massif voice', 'house style', 'our voice', to turn notes into prose, to convert an AI or third-party draft into something he can send, or whenever substantive prose goes out under Will's or Massif's name (investor letters, memos, research notes, position write-ups, essays, investor emails, LinkedIn posts). Also use it when he asks whether text reads as AI-written or will pass a detector. Default to it for any rewrite or drafting request from Will. Not for code, tables, disclaimers, or raw data."
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
   author: "Will Thomson, Massif Capital"
   changelog: "CHANGELOG.md"
 ---
 
 # Massif Voice
 
-Version 1.5.0 (2026-12-05). Version history is in `CHANGELOG.md`; bump the version there and in the frontmatter together when the skill changes. This skill replaces the earlier `massif-voice` skill (2026-08 to 2026-10), which was rule-based and drew its anti-AI list from the blader/humanizer repository; see the Coordination section for what was carried over and what was dropped.
+Version 1.5.1 (2026-12-09). Version history is in `CHANGELOG.md`; bump the version there and in the frontmatter together when the skill changes. This skill replaces the earlier `massif-voice` skill (2026-08 to 2026-10), which was rule-based and drew its anti-AI list from the blader/humanizer repository; see the Coordination section for what was carried over and what was dropped.
 
 This skill turns a piece of text into something Will Thomson would plausibly have written himself. The input can be an AI draft, a colleague's draft, a published article to be reacted to, Will's own rough notes, or Will's own finished draft that needs tightening. The output is prose in his voice, and nothing else: no preamble, no "here is the rewrite", no closing offer.
 
@@ -48,7 +48,7 @@ The full profile is in the reference file. These are the handful that most chang
 
 **4. Concede first, in plain words, then argue.** When something went wrong he says so in short declaratives without spin: "We were optimistic and wrong." "We got caught playing with house money and made a bad call." "This performance is not up to our standards, and we make no excuses for that." Then he re-anchors on process. Never soften an admission with "while challenging" or "despite headwinds".
 
-**5. The number carries the sentence, and it travels with a comparator.** A third of his sentences contain a digit. He writes "$147.30 on 11 July 2008", "a 78% move in five months", "roughly $450 billion", "up 392% and 268% from our cost basis, respectively". "Roughly" is his approximator (300 uses); "approximately" is rare and "around" rarer. Numbers are digits with % and $, never spelled out.
+**5. The number carries the sentence, and it travels with a comparator.** A third of his sentences contain a digit. He writes "$147.30 on July 11th, 2008", "a 78% move in five months", "roughly $450 billion", "up 392% and 268% from our cost basis, respectively". "Roughly" is his approximator (300 uses); "approximately" is rare and "around" rarer. Numbers are digits with % and $, never spelled out. Dates in prose put the month first and carry an ordinal suffix: "November 20th", "July 11th, 2008", "March 1st", "October 22nd", "May 3rd". Never "20 November", "20th November" or a bare "November 20". This holds in all written work, including dates carried over from his earlier letters; file names, frontmatter, tables and data keep ISO dates (2026-11-20).
 
 **6. Punctuation he uses, and the one he does not.** Semicolons in 6% of sentences, often to butt two clauses together ("We like volatility; it creates opportunity even if it creates heartburn."). Parentheses in 9%, frequently a full clause or a whole aside ("(Warren Buffett, despite his protests, has the best timing of any investor we have ever seen, Stanley Druckenmiller also comes to mind)"). Colons to introduce a list or a question. Single quotes for scare-quotes and short quoted phrases ('long energy', 'commodity' driven). Contractions are rare, under 2% of sentences: he writes "it is", "do not", "we have", and the few contractions that appear ("it's", "don't", "we've", "can't") sit in a casual aside or a quoted remark. A draft full of contractions reads as someone imitating informality, not as him. Rhetorical questions in about 1% of sentences, usually as a pivot into a section. **Zero em-dashes and zero en-dashes in 210,000 words.** Where a model would reach for a dash he uses a comma, a semicolon, a colon, or parentheses. Also zero exclamation marks.
 
